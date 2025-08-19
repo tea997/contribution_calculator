@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribution Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Continious Education Cell (CEC) NIT RAIPUR</h1>
+
+        <div class="section">
+            <h2>1. Upload CSV for Total Amount</h2>
+            <input type="file" id="csvFileInput" accept=".csv">
+            <button id="calculateTotalBtn">Calculate Total Amount Received</button>
+            <p>Gross Amount: <span id="grossAmount">0.00</span> INR</p>
+            <p>SGST (9%): <span id="sgst">0.00</span> INR</p>
+            <p>CGST (9%): <span id="cgst">0.00</span> INR</p>
+            <p>Total Amount Received (after GST): <span id="totalAmount">0.00</span> INR</p>
+        </div>
+        <div class="section">
+    <h2>0. Event Details</h2>
+    <label>Event Name: <input type="text" id="eventName"></label><br>
+    <label>Number of Days: <input type="number" id="eventDays" min="1"></label><br>
+    <label>Number of Classes: <input type="number" id="eventClasses" min="1"></label><br>
+    
+    <label>Number of Course Coordinators: <input type="number" id="numCoordinators" min="1" value="1"></label>
+    <button type="button" onclick="generateCoordinatorFields()">Add Coordinator(s)</button>
+
+    <div id="coordinatorContainer"></div>
+
+    <button type="button" onclick="displayEventDetails()">Display Event Details</button>
+    
+    <div id="eventDetailsDisplay" style="margin-top: 10px; font-weight: bold;"></div>
+</div>
+
+        <div class="section">
+            <h2>2. Enter Contribution Parameters</h2>
+            <label>Chief Coordinator (Director) %:<input type="number" id="chiefCoordinatorPercent" value="5"></label>
+            <label>Chairman, CEC %:<input type="number" id="chairmanCECPercent" value="5"></label>
+            <label>Course Coordinator %:<input type="number" id="courseCoordinatorPercent" value="15"></label>
+            <label>Institute Overhead %:<input type="number" id="instituteOverheadPercent" value="10"></label>
+            <label>Accounts %:<input type="number" id="accountsPercent" value="2"></label>
+            <label>CEC Corpus %:<input type="number" id="cecCorpusPercent" value="3"></label>
+
+            <h3>Supporting Staff (Non-Faculty)</h3>
+            <label>Staff Total Share % (Min 10): <input type="number" id="staffPercent" min="10" value="10"></label><br>
+            <label>Number of Supporting Staff:<input type="number" id="numStaff" min="0" value="0"></label>
+            <button type="button" onclick="generateStaffFields()">Add Staff</button>
+            <div id="staffContainer"></div>
+
+
+            <h3>Resource Persons (Lectures)</h3>
+            <label>Lecture Total Share % (Min 25): <input type="number" id="lecturePercent" min="25" value="25"></label><br>
+            <label>Number of Resource Persons:<input type="number" id="numLectures" min="0" value="0"></label>
+            <button type="button" onclick="generateLectureFields()">Add Resource Persons</button>
+            <div id="lectureContainer"></div>
+
+
+            <h3>Expenses (As per Norms)</h3>
+            <label>Total Expenses (INR):<input type="number" id="totalExpenses" value="0"></label>
+
+            <button id="calculateContributionsBtn">Calculate Contributions</button>
+        </div>
+
+        <div class="section">
+            <h2>3. Contribution Distribution</h2>
+            <div id="contributionResults"></div>
+            <p>Remaining Amount (Paid to Coordinators): <span id="remainingAmount">0.00</span> INR</p>
+        </div>
+
+        <div class="section">
+            <h2>4. Download Contribution Details</h2>
+            <button id="downloadIndividualBtn">Download Each Person's Contribution</button>
+        </div>
+
+        <div class="section">
+        <h2>5. Summary Page</h2>
+            <button onclick="generateSummary()">Generate Summary</button>
+            <div id="summaryContainer" style="margin-top: 10px;"></div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
